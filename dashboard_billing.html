@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI</h1>
+          <p class="text-xs text-gray-400 mt-1">تحكم ذكي. استهلاك أقل.</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+        <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-table-columns w-5 h-5 text-center"></i>
+        <span class="flex-1">الرئيسية</span>
+      </a>
+      <a href="dashboard_devices.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wifi w-5 h-5 text-center"></i>
+        <span class="flex-1">الأجهزة الذكية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-gradient-electric text-black shadow-glow font-bold">
+        <i class="fa-solid fa-wallet w-5 h-5 text-center"></i>
+        <span class="flex-1">الفواتير</span>
+      </a>
+      <a href="dashboard_rewards.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-trophy w-5 h-5 text-center"></i>
+        <span class="flex-1">المكافآت</span>
+      </a>
+      <a href="dashboard_ai.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wand-magic-sparkles w-5 h-5 text-center"></i>
+        <span class="flex-1">الذكاء الاصطناعي</span>
+      </a>
+      <a href="dashboard_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-stethoscope w-5 h-5 text-center"></i>
+        <span class="flex-1">الاستثناءات الطبية</span>
+      </a>
+      <a href="dashboard_neighbors.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-users w-5 h-5 text-center"></i>
+        <span class="flex-1">مقارنة بالجيران</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_solar.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-sun w-5 h-5 text-center"></i>
+        <span class="flex-1">الطاقة الشمسية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gear w-5 h-5 text-center"></i>
+        <span class="flex-1">الإعدادات</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-electric flex items-center justify-center font-bold text-black">
+          أ
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">أحمد محمود</p>
+          <p class="text-xs text-gray-400">مستخدم نشط</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="dashboard.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">Volt x AI</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+        <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Eco Mode">
+          <i class="fa-solid fa-leaf text-xl text-gray-300"></i>
+        </button>
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-5 lg:space-y-6 max-w-7xl mx-auto w-full">
+      
+      <div>
+        <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-2">
+          الفواتير والدفع 💳
+        </h1>
+        <p class="text-gray-400 mt-1">سجل كامل بكل فواتيرك وطرق الدفع</p>
+      </div>
+
+      <!-- Current bill -->
+      <div class="rounded-3xl p-8 bg-gradient-electric text-black shadow-glow relative overflow-hidden animate-float" style="animation-duration: 8s;">
+        <div class="absolute -top-12 -left-12 w-48 h-48 bg-white/20 rounded-full blur-3xl"></div>
+        <div class="relative flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <p class="text-sm font-bold opacity-80">فاتورة الشهر الحالي</p>
+            <div class="text-6xl font-display font-black mt-1">412 ج.م</div>
+            <p class="text-sm font-bold opacity-80 mt-2">📅 موعد الاستحقاق: 10 مايو 2025</p>
+          </div>
+          <button class="px-8 py-4 rounded-xl bg-black text-white font-display font-black hover:scale-105 transition shadow-elegant">
+            ادفع الآن
+          </button>
+        </div>
+      </div>
+
+      <!-- Bill Forecast -->
+      <div class="glass rounded-3xl p-6 border border-border relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-[#38bdf8]/10 rounded-full blur-3xl"></div>
+        <div class="flex items-center justify-between mb-6 relative">
+          <div>
+            <h2 class="font-display font-bold text-xl flex items-center gap-2">التنبؤ بالفاتورة (الذكاء الاصطناعي) <i class="fa-solid fa-wand-magic-sparkles text-[#38bdf8]"></i></h2>
+            <p class="text-sm text-gray-400 mt-1">يتوقع النظام أن تصل فاتورتك إلى <strong class="text-[#38bdf8] text-neon">400 ج.م</strong> بنهاية الشهر</p>
+          </div>
+        </div>
+        <div class="h-64 w-full relative" dir="ltr">
+          <canvas id="forecastChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Payment methods -->
+      <div>
+        <h2 class="font-display font-bold text-xl mb-3">طرق الدفع المتاحة</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          
+          <button class="glass rounded-2xl p-5 text-center hover:shadow-glow transition hover:-translate-y-1">
+            <div class="text-4xl mb-2">💸</div>
+            <p class="font-bold">Instapay</p>
+          </button>
+          
+          <button class="glass rounded-2xl p-5 text-center hover:shadow-glow transition hover:-translate-y-1" style="transition-delay: 0.05s;">
+            <div class="text-4xl mb-2">🏪</div>
+            <p class="font-bold">Fawry</p>
+          </button>
+          
+          <button class="glass rounded-2xl p-5 text-center hover:shadow-glow transition hover:-translate-y-1" style="transition-delay: 0.1s;">
+            <div class="text-4xl mb-2">💵</div>
+            <p class="font-bold">كاش</p>
+          </button>
+          
+          <button class="glass rounded-2xl p-5 text-center hover:shadow-glow transition hover:-translate-y-1" style="transition-delay: 0.15s;">
+            <div class="text-4xl mb-2">🏠</div>
+            <p class="font-bold">تحصيل منزلي</p>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="glass rounded-3xl p-6">
+        <h2 class="font-display font-bold text-xl mb-4">السجل الكامل</h2>
+        <div class="space-y-2" id="billsList"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Sidebar toggle logic
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Away Mode Toggle
+    let isAway = false;
+    function toggleAway() {
+      isAway = !isAway;
+      const btn = document.getElementById('awayBtn');
+      const text = document.getElementById('awayText');
+      if (isAway) {
+        btn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition bg-[#38bdf8] text-black shadow-glow";
+        text.innerText = "وضع السفر مُفعل";
+      } else {
+        btn.className = "flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm transition glass hover:bg-card text-white";
+        text.innerText = "تفعيل وضع السفر";
+      }
+    }
+
+    
+    // --- Billing History & PDF Logic ---
+    function renderBills() {
+      const billsList = document.getElementById('billsList');
+      if(!billsList) return;
+      
+      const bills = window.db ? window.db.getBills() : [
+        { id: 'b1', month: 'أبريل', date: '2025-04-10', amount: 380, status: 'paid', paymentMethod: 'Instapay' },
+        { id: 'b2', month: 'مارس', date: '2025-03-10', amount: 410, status: 'paid', paymentMethod: 'Fawry' },
+        { id: 'b3', month: 'فبراير', date: '2025-02-10', amount: 350, status: 'paid', paymentMethod: 'كاش' }
+      ];
+
+      billsList.innerHTML = '';
+      bills.forEach(b => {
+        const isPaid = b.status === 'paid';
+        const statusClass = isPaid ? 'bg-green-500/20 text-green-500' : 'bg-amber-400/20 text-amber-400';
+        const iconClass = isPaid ? 'fa-check' : 'fa-clock';
+        const statusText = isPaid ? 'مدفوعة' : 'مستحقة';
+        
+        billsList.innerHTML += `
+          <div class="flex flex-wrap items-center justify-between p-4 rounded-2xl bg-[oklch(0.2_0.02_250)]/30 hover:bg-[oklch(0.2_0.02_250)] transition border border-border/50 gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-card flex items-center justify-center text-xl shadow-inner">
+                📄
+              </div>
+              <div>
+                <p class="font-bold text-lg">فاتورة ${b.month}</p>
+                <p class="text-xs text-gray-400">${b.date} • ${b.paymentMethod || 'غير محدد'}</p>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+              <div class="text-right">
+                <p class="font-black text-xl">${b.amount} ج.م</p>
+                <div class="flex items-center gap-1 text-xs justify-end mt-1 ${statusClass} px-2 py-0.5 rounded-full w-fit ml-auto">
+                  <i class="fa-solid ${iconClass}"></i> ${statusText}
+                </div>
+              </div>
+              <button onclick="downloadBillPDF('${b.month}', ${b.amount}, '${b.date}')" class="w-10 h-10 rounded-full bg-[#38bdf8]/10 text-[#38bdf8] hover:bg-[#38bdf8] hover:text-black transition flex items-center justify-center shadow-glow" title="تنزيل PDF">
+                <i class="fa-solid fa-download"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      translatePage(); // Re-apply translations if needed
+    }
+
+    function downloadBillPDF(month, amount, date) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      
+      // Simple layout
+      doc.setFillColor(56, 189, 248); // sky blue
+      doc.rect(0, 0, 210, 40, 'F');
+      
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(24);
+      doc.text("Volt x AI - Invoice", 105, 25, null, null, "center");
+      
+      doc.setTextColor(0, 0, 0);
+      doc.setFontSize(14);
+      doc.text("Bill Details:", 20, 60);
+      
+      doc.setFontSize(12);
+      doc.text("Month: " + month, 20, 75);
+      doc.text("Date: " + date, 20, 85);
+      doc.text("Amount Due: " + amount + " EGP", 20, 95);
+      doc.text("Status: PAID", 20, 105);
+      
+      doc.setLineWidth(0.5);
+      doc.line(20, 120, 190, 120);
+      
+      doc.setFontSize(10);
+      doc.setTextColor(150, 150, 150);
+      doc.text("Thank you for using Volt x AI smart energy management.", 105, 140, null, null, "center");
+
+      // Download
+      doc.save("Volt_Invoice_" + month + ".pdf");
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBills();
+    });
+
+
+    // Chart.js Setup for Forecast
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('forecastChart').getContext('2d');
+      
+      const gradientActual = ctx.createLinearGradient(0, 0, 0, 300);
+      gradientActual.addColorStop(0, 'rgba(56, 189, 248, 0.8)'); // primary color
+      gradientActual.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+      const gradientPredicted = ctx.createLinearGradient(0, 0, 0, 300);
+      gradientPredicted.addColorStop(0, 'rgba(161, 161, 170, 0.2)'); // muted color
+      gradientPredicted.addColorStop(1, 'rgba(161, 161, 170, 0)');
+      
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['1', '5', '10', '15', '20', '25', '30'],
+          datasets: [
+            {
+              label: 'الفعلي',
+              data: [12, 65, 140, 210, null, null, null],
+              borderColor: '#38bdf8',
+              backgroundColor: gradientActual,
+              borderWidth: 3,
+              fill: true,
+              tension: 0.4,
+              pointBackgroundColor: '#38bdf8',
+              pointBorderColor: '#0a0a0a',
+              pointBorderWidth: 2,
+              pointRadius: 4,
+              pointHoverRadius: 6
+            },
+            {
+              label: 'المتوقع',
+              data: [12, 60, 130, 195, 260, 325, 400],
+              borderColor: '#a1a1aa',
+              borderDash: [5, 5],
+              backgroundColor: gradientPredicted,
+              borderWidth: 2,
+              fill: true,
+              tension: 0.4,
+              pointBackgroundColor: '#a1a1aa',
+              pointBorderColor: '#0a0a0a',
+              pointBorderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          color: '#a1a1aa',
+          scales: {
+            x: {
+              grid: { display: false, drawBorder: false },
+              ticks: { color: '#a1a1aa', font: { family: 'Tajawal' } }
+            },
+            y: {
+              grid: { color: 'rgba(255, 255, 255, 0.1)', borderDash: [3, 3], drawBorder: false },
+              ticks: { color: '#a1a1aa', font: { family: 'Tajawal' } }
+            }
+          },
+          plugins: {
+            legend: { 
+              display: true,
+              labels: { color: '#a1a1aa', font: { family: 'Tajawal' } }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(20, 20, 20, 0.9)',
+              titleFont: { family: 'Tajawal', size: 14 },
+              bodyFont: { family: 'Tajawal', size: 14, weight: 'bold' },
+              padding: 12,
+              borderColor: 'rgba(255, 255, 255, 0.1)',
+              borderWidth: 1,
+              displayColors: true
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

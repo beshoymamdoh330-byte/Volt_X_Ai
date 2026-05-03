@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI</h1>
+          <p class="text-xs text-gray-400 mt-1">تحكم ذكي. استهلاك أقل.</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+        <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-table-columns w-5 h-5 text-center"></i>
+        <span class="flex-1">الرئيسية</span>
+      </a>
+      <a href="dashboard_devices.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wifi w-5 h-5 text-center"></i>
+        <span class="flex-1">الأجهزة الذكية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wallet w-5 h-5 text-center"></i>
+        <span class="flex-1">الفواتير</span>
+      </a>
+      <a href="dashboard_rewards.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-trophy w-5 h-5 text-center"></i>
+        <span class="flex-1">المكافآت</span>
+      </a>
+      <a href="dashboard_ai.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wand-magic-sparkles w-5 h-5 text-center"></i>
+        <span class="flex-1">الذكاء الاصطناعي</span>
+      </a>
+      <a href="dashboard_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-stethoscope w-5 h-5 text-center"></i>
+        <span class="flex-1">الاستثناءات الطبية</span>
+      </a>
+      <a href="dashboard_neighbors.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-gradient-electric text-black shadow-glow font-bold">
+        <i class="fa-solid fa-users w-5 h-5 text-center"></i>
+        <span class="flex-1">مقارنة بالجيران</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_solar.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-sun w-5 h-5 text-center"></i>
+        <span class="flex-1">الطاقة الشمسية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gear w-5 h-5 text-center"></i>
+        <span class="flex-1">الإعدادات</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-electric flex items-center justify-center font-bold text-black">
+          أ
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">أحمد محمود</p>
+          <p class="text-xs text-gray-400">مستخدم نشط</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="dashboard.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">Volt x AI</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+        <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Eco Mode">
+          <i class="fa-solid fa-leaf text-xl text-gray-300"></i>
+        </button>
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-5 lg:space-y-6 max-w-7xl mx-auto w-full">
+      
+      <div class="space-y-6 max-w-7xl mx-auto w-full">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-3">
+            <i class="fa-solid fa-users text-[#38bdf8]"></i> الجار الرقمي 🌍
+          </h1>
+          <p class="text-gray-400 mt-1">قارن نفسك بجيرانك في المنطقة وحاول تكون الأول في الترشيد!</p>
+        </div>
+
+        <!-- User Rank Card -->
+        <div class="glass rounded-3xl p-6 relative overflow-hidden animate-fade-in">
+          <div class="absolute top-0 left-0 w-48 h-48 bg-green-400/20 rounded-full blur-3xl -translate-x-1/3 -translate-y-1/3"></div>
+          <div class="relative flex flex-col md:flex-row items-center gap-6">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-electric flex items-center justify-center shadow-glow">
+              <i class="fa-solid fa-crown text-4xl text-black"></i>
+            </div>
+            <div class="flex-1 text-center md:text-right">
+              <p class="text-sm text-gray-400">ترتيبك الحالي</p>
+              <div class="text-5xl font-display font-black text-gradient-electric">#4</div>
+              <p class="text-gray-400 mt-1">من أصل 15 مستخدم في منطقتك</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+              <div class="glass rounded-xl p-4">
+                <p class="text-xs text-gray-400">نسبة التوفير</p>
+                <p class="text-2xl font-display font-black text-green-400">22%</p>
+              </div>
+              <div class="glass rounded-xl p-4">
+                <p class="text-xs text-gray-400">النقاط</p>
+                <p class="text-2xl font-display font-black text-[#38bdf8]">1,920</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="glass rounded-3xl p-6">
+          <h2 class="font-display font-bold text-2xl mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-award text-amber-400"></i> لوحة الشرف (Leaderboard)
+          </h2>
+          <div class="space-y-3" id="leaderboardList">
+            <!-- Will be populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tips -->
+        <div class="glass rounded-3xl p-6">
+          <h2 class="font-display font-bold text-xl mb-4">💡 نصائح للتفوق</h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="glass rounded-xl p-4">
+              <p class="font-bold text-green-400 mb-2">🏆 للمركز الأول</p>
+              <p class="text-sm text-gray-400">حافظ على استهلاك أقل من 280 ك.و.س شهرياً</p>
+            </div>
+            <div class="glass rounded-xl p-4">
+              <p class="font-bold text-[#38bdf8] mb-2">⚡ تجنب الذروة</p>
+              <p class="text-sm text-gray-400">استخدم الأجهزة الكبيرة بعد الساعة 11 مساءً</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Sidebar toggle logic
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Leaderboard Data
+    const leaderboard = [
+      { name: "عائلة محمود", region: "التجمع الخامس", savings: 35, points: 2400 },
+      { name: "أحمد سيد", region: "التجمع الخامس", savings: 28, points: 2100 },
+      { name: "د. هاني", region: "التجمع الخامس", savings: 25, points: 1950 },
+      { name: "أنت", region: "التجمع الخامس", savings: 22, points: 1920 },
+      { name: "م. طارق", region: "التجمع الخامس", savings: 18, points: 1600 },
+      { name: "عائلة حسن", region: "التجمع الخامس", savings: 15, points: 1450 }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const list = document.getElementById('leaderboardList');
+      leaderboard.forEach((user, i) => {
+        const bgClass = i < 3 ? "bg-amber-400/10 border border-amber-400/30" : "glass";
+        
+        let rankBadge = '';
+        if(i === 0) rankBadge = "bg-yellow-500 text-black";
+        else if(i === 1) rankBadge = "bg-gray-300 text-black";
+        else if(i === 2) rankBadge = "bg-amber-700 text-white";
+        else rankBadge = "bg-[oklch(0.2_0.02_250)/0.5] text-gray-400";
+
+        const trUp = i < 3 ? `<i class="fa-solid fa-arrow-trend-up text-green-400 text-xl"></i>` : '';
+
+        const item = document.createElement('div');
+        item.className = `flex items-center gap-4 p-4 rounded-xl animate-fade-in ${bgClass}`;
+        item.style.animationDelay = `${i * 0.1}s`;
+        item.innerHTML = `
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center font-black ${rankBadge}">
+            ${i + 1}
+          </div>
+          <div class="flex-1">
+            <p class="font-bold">${user.name}</p>
+            <p class="text-xs text-gray-400">${user.region}</p>
+          </div>
+          <div class="text-center">
+            <p class="text-lg font-black text-green-400">${user.savings}%</p>
+            <p class="text-xs text-gray-400">توفير</p>
+          </div>
+          <div class="text-center">
+            <p class="text-lg font-black text-[#38bdf8]">${user.points}</p>
+            <p class="text-xs text-gray-400">نقط</p>
+          </div>
+          ${trUp}
+        `;
+        list.appendChild(item);
+      });
+    });
+  </script>
+</body>
+</html>

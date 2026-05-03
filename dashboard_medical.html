@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI</h1>
+          <p class="text-xs text-gray-400 mt-1">تحكم ذكي. استهلاك أقل.</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+        <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-table-columns w-5 h-5 text-center"></i>
+        <span class="flex-1">الرئيسية</span>
+      </a>
+      <a href="dashboard_devices.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wifi w-5 h-5 text-center"></i>
+        <span class="flex-1">الأجهزة الذكية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wallet w-5 h-5 text-center"></i>
+        <span class="flex-1">الفواتير</span>
+      </a>
+      <a href="dashboard_rewards.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-trophy w-5 h-5 text-center"></i>
+        <span class="flex-1">المكافآت</span>
+      </a>
+      <a href="dashboard_ai.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wand-magic-sparkles w-5 h-5 text-center"></i>
+        <span class="flex-1">الذكاء الاصطناعي</span>
+      </a>
+      <a href="dashboard_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-gradient-electric text-black shadow-glow font-bold">
+        <i class="fa-solid fa-stethoscope w-5 h-5 text-center"></i>
+        <span class="flex-1">الاستثناءات الطبية</span>
+      </a>
+      <a href="dashboard_neighbors.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-users w-5 h-5 text-center"></i>
+        <span class="flex-1">مقارنة بالجيران</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_solar.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-sun w-5 h-5 text-center"></i>
+        <span class="flex-1">الطاقة الشمسية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gear w-5 h-5 text-center"></i>
+        <span class="flex-1">الإعدادات</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-electric flex items-center justify-center font-bold text-black">
+          أ
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">أحمد محمود</p>
+          <p class="text-xs text-gray-400">مستخدم نشط</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="dashboard.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">Volt x AI</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+        <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Eco Mode">
+          <i class="fa-solid fa-leaf text-xl text-gray-300"></i>
+        </button>
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-5 lg:space-y-6 max-w-7xl mx-auto w-full">
+      
+      <div class="max-w-4xl mx-auto space-y-6 w-full">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-3">
+            <i class="fa-solid fa-stethoscope text-[#38bdf8]"></i> الاستثناءات الطبية
+          </h1>
+          <p class="text-gray-400 mt-1">
+            سجّل الأجهزة الطبية لضمان استهلاك مستقر بدون عقوبات
+          </p>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border-r-4 border-[#38bdf8] flex items-start gap-4 animate-fade-in">
+          <i class="fa-solid fa-shield-halved text-[#38bdf8] text-xl mt-1"></i>
+          <div>
+            <h4 class="font-bold mb-1">حماية كاملة للحالات الطبية</h4>
+            <p class="text-sm text-gray-400">
+              رفع المستندات يتم مراجعته خلال 48 ساعة. بعد الموافقة، يضاف الاستهلاك الإضافي للأجهزة
+              الطبية تلقائيًا للهدف الشهري.
+            </p>
+          </div>
+        </div>
+
+        <form onsubmit="submitMedical(event)" class="glass rounded-3xl p-6 space-y-5">
+          <h2 class="font-display font-bold text-xl">طلب جديد</h2>
+
+          <div>
+            <label class="text-sm font-bold mb-2 block">نوع الجهاز الطبي</label>
+            <select required class="w-full bg-[oklch(0.2_0.02_250)/0.4] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#38bdf8] text-white">
+              <option value="" class="bg-card">اختر الجهاز</option>
+              <option class="bg-card">جهاز غسيل كلوي</option>
+              <option class="bg-card">جهاز تنفس صناعي</option>
+              <option class="bg-card">جهاز أكسجين</option>
+              <option class="bg-card">ثلاجة أنسولين / أدوية</option>
+              <option class="bg-card">جهاز شفط</option>
+              <option class="bg-card">أخرى</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-bold mb-2 block">ساعات التشغيل اليومية</label>
+            <input type="number" required min="1" max="24" placeholder="مثال: 8" class="w-full bg-[oklch(0.2_0.02_250)/0.4] border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]" />
+          </div>
+
+          <div>
+            <label class="text-sm font-bold mb-2 block">المستندات المطلوبة</label>
+            <div class="border-2 border-dashed border-border rounded-2xl p-8 text-center hover:border-[#38bdf8] transition cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400 mb-2"></i>
+              <p class="font-bold">اضغط أو اسحب الملفات هنا</p>
+              <p class="text-xs text-gray-400 mt-1">
+                تقرير طبي + بطاقة + فاتورة الجهاز (PDF / JPG)
+              </p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-electric text-black font-display font-black shadow-glow hover:scale-[1.02] transition">
+            إرسال الطلب للمراجعة
+          </button>
+
+          <div id="medicalSuccess" class="hidden p-4 rounded-xl bg-green-400/20 border border-green-400/30 text-green-400 text-center font-bold animate-fade-in">
+            ✓ تم استلام طلبك. ستصلك نتيجة المراجعة خلال 48 ساعة.
+          </div>
+        </form>
+
+        <!-- My requests -->
+        <div class="glass rounded-3xl p-6">
+          <h2 class="font-display font-bold text-xl mb-4 flex items-center gap-2">
+            <i class="fa-regular fa-file-lines"></i> طلباتي السابقة
+          </h2>
+          <div class="space-y-2">
+            <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-[oklch(0.2_0.02_250)/0.4] transition">
+              <div class="flex-1">
+                <p class="font-bold">ثلاجة أنسولين</p>
+                <p class="text-xs text-gray-400">REQ-1981 · 2024-12-10</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-green-400/20 text-green-400">
+                موافق
+              </span>
+            </div>
+            
+            <div class="flex items-center gap-3 p-3 rounded-xl hover:bg-[oklch(0.2_0.02_250)/0.4] transition">
+              <div class="flex-1">
+                <p class="font-bold">جهاز أكسجين</p>
+                <p class="text-xs text-gray-400">REQ-2105 · 2025-04-14</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-400">
+                قيد المراجعة
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Sidebar toggle logic
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Medical Logic
+    function submitMedical(e) {
+      e.preventDefault();
+      
+      const msg = document.getElementById('medicalSuccess');
+      msg.classList.remove('hidden');
+      
+      // Reset form
+      e.target.reset();
+      
+      setTimeout(() => {
+        msg.classList.add('hidden');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>

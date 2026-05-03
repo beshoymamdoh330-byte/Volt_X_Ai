@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التواصل الجماعي — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            electric: "var(--primary)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js for analytics & forecast pages -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+
+  <!-- Admin Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI <span class="text-xs text-destructive">إدارة</span></h1>
+          <p class="text-xs text-gray-400 mt-1">الشبكة القومية</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="admin.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gauge-high w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">الرئيسية (لوحة التحكم)</span>
+      </a>
+      <a href="admin_analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-chart-line w-5 h-5 text-center text-amber-400"></i>
+        <span class="flex-1">التحليلات والمؤشرات</span>
+      </a>
+      <a href="admin_forecast.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-bolt w-5 h-5 text-center text-green-400"></i>
+        <span class="flex-1">التنبؤ بالأحمال</span>
+      </a>
+      <a href="admin_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-money-bill-wave w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">التحصيل والماليات</span>
+      </a>
+      <a href="admin_fraud.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-triangle-exclamation w-5 h-5 text-center text-destructive"></i>
+        <span class="flex-1">بلاغات التلاعب (Fraud)</span>
+      </a>
+      <a href="admin_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-file-medical w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">الحالات الطبية</span>
+      </a>
+      <a href="admin_messages.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-[oklch(0.2_0.02_250)] text-white shadow-elegant font-bold border border-border">
+        <i class="fa-solid fa-envelope w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">التواصل الجماعي</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center font-bold text-destructive">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">مدير النظام</p>
+          <p class="text-xs text-destructive">صلاحيات كاملة</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="admin.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">إدارة Volt</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-6 max-w-7xl mx-auto w-full">
+
+      <div class="space-y-6 max-w-7xl mx-auto w-full">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-[#38bdf8]"></i> مركز الرسائل والتحفيز
+          </h1>
+          <p class="text-gray-400 mt-1">إرسال تنبيهات جماعية ورسائل مخصصة حسب السلوك</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6">
+          
+          <div class="glass rounded-3xl p-6">
+            <h2 class="font-display font-bold text-xl mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-[#38bdf8]"></i> رسالة جديدة
+            </h2>
+            
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-bold text-gray-400 mb-2">الجمهور المستهدف</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button class="px-4 py-3 rounded-xl border border-amber-400 text-amber-400 bg-amber-400/10 font-bold transition">الجميع (تنبيه عام)</button>
+                  <button class="px-4 py-3 rounded-xl border border-border bg-[oklch(0.2_0.02_250)] text-gray-300 font-bold transition hover:bg-[oklch(0.25_0.02_250)]">فئة الاستهلاك العالي</button>
+                  <button class="px-4 py-3 rounded-xl border border-border bg-[oklch(0.2_0.02_250)] text-gray-300 font-bold transition hover:bg-[oklch(0.25_0.02_250)]">المناطق المهددة</button>
+                  <button class="px-4 py-3 rounded-xl border border-border bg-[oklch(0.2_0.02_250)] text-gray-300 font-bold transition hover:bg-[oklch(0.25_0.02_250)]">الموفرين (شكر ومكافأة)</button>
+                </div>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-bold text-gray-400 mb-2">قوالب جاهزة</label>
+                <div class="flex gap-2 overflow-x-auto pb-2" id="templatesContainer">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-bold text-gray-400 mb-2">نص الرسالة</label>
+                <textarea id="messageBody" rows="4" class="w-full bg-[oklch(0.15_0.02_250)] border border-border rounded-xl p-4 text-white focus:outline-none focus:border-[#38bdf8] transition-colors resize-none" placeholder="اكتب رسالتك هنا..."></textarea>
+              </div>
+
+              <button id="sendBtn" class="w-full py-4 rounded-xl bg-gradient-electric text-black font-display font-black text-lg hover:scale-[1.02] transition shadow-glow flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                إرسال الآن
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="glass rounded-3xl p-6 h-full">
+              <h2 class="font-display font-bold text-xl mb-6">آخر الحملات</h2>
+              <div class="space-y-4" id="campaignsContainer">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+    <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    const templates = [
+      { id: 1, title: "تحذير ذروة", text: "عزيزي المشترك، نقترب من وقت الذروة (7م - 9م). نرجو ترشيد الاستهلاك لتجنب زيادة الأحمال." },
+      { id: 2, title: "شكر وتقدير", text: "شكراً لالتزامك بترشيد الاستهلاك خلال وقت الذروة! تم إضافة 50 نقطة مكافأة لرصيدك." },
+      { id: 3, title: "تنبيه فاتورة", text: "تم إصدار فاتورة الشهر الحالي. يمكنك سدادها الآن عبر التطبيق لتجنب الغرامات." }
+    ];
+
+    const tc = document.getElementById('templatesContainer');
+    const textarea = document.getElementById('messageBody');
+    
+    if(tc && textarea) {
+      templates.forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = "px-4 py-2 rounded-xl bg-[oklch(0.2_0.02_250)] text-gray-300 text-sm whitespace-nowrap hover:bg-[#38bdf8]/20 hover:text-[#38bdf8] transition";
+        btn.innerText = t.title;
+        btn.onclick = () => { textarea.value = t.text; };
+        tc.appendChild(btn);
+      });
+    }
+
+    function renderCampaigns() {
+      const cc = document.getElementById('campaignsContainer');
+      if(!cc) return;
+      cc.innerHTML = '';
+      
+      const dbMsgs = window.db.getMessages();
+      dbMsgs.forEach(m => {
+        cc.innerHTML += `
+          <div class="p-4 rounded-xl glass border-l-2 border-[#38bdf8]">
+            <div class="flex items-center justify-between mb-1">
+              <p class="font-bold text-sm text-gray-300">${m.title || 'إلى: الجميع'}</p>
+              <span class="text-xs text-green-400 bg-green-400/10 px-2 py-0.5 rounded">تم الإرسال (نجاح)</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2"><i class="fa-regular fa-clock"></i> ${new Date(m.date).toLocaleString('ar-EG')}</p>
+            <p class="text-sm text-gray-300">${m.body}</p>
+          </div>
+        `;
+      });
+    }
+
+    const btn = document.getElementById('sendBtn');
+    if(btn) {
+      btn.onclick = () => {
+        if(!textarea.value.trim()) return;
+        
+        // Save to DB so user sees it
+        window.db.addMessage({
+          title: "إشعار إداري",
+          body: textarea.value.trim(),
+          type: "info"
+        });
+        
+        renderCampaigns();
+        
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> تم الإرسال للمستخدمين`;
+        btn.classList.replace('bg-gradient-electric', 'bg-green-400');
+        btn.classList.add('text-black');
+        setTimeout(() => {
+          btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> إرسال الآن`;
+          btn.classList.replace('bg-green-400', 'bg-gradient-electric');
+          textarea.value = '';
+        }, 2000);
+      };
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCampaigns();
+    });
+  </script>
+</body>
+</html>

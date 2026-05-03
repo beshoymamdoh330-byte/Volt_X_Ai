@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI</h1>
+          <p class="text-xs text-gray-400 mt-1">تحكم ذكي. استهلاك أقل.</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+        <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-table-columns w-5 h-5 text-center"></i>
+        <span class="flex-1">الرئيسية</span>
+      </a>
+      <a href="dashboard_devices.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-gradient-electric text-black shadow-glow font-bold">
+        <i class="fa-solid fa-wifi w-5 h-5 text-center"></i>
+        <span class="flex-1">الأجهزة الذكية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wallet w-5 h-5 text-center"></i>
+        <span class="flex-1">الفواتير</span>
+      </a>
+      <a href="dashboard_rewards.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-trophy w-5 h-5 text-center"></i>
+        <span class="flex-1">المكافآت</span>
+      </a>
+      <a href="dashboard_ai.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-wand-magic-sparkles w-5 h-5 text-center"></i>
+        <span class="flex-1">الذكاء الاصطناعي</span>
+      </a>
+      <a href="dashboard_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-stethoscope w-5 h-5 text-center"></i>
+        <span class="flex-1">الاستثناءات الطبية</span>
+      </a>
+      <a href="dashboard_neighbors.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-users w-5 h-5 text-center"></i>
+        <span class="flex-1">مقارنة بالجيران</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_solar.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-sun w-5 h-5 text-center"></i>
+        <span class="flex-1">الطاقة الشمسية</span>
+        <i class="fa-solid fa-crown w-3.5 h-3.5 text-amber-400"></i>
+      </a>
+      <a href="dashboard_settings.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gear w-5 h-5 text-center"></i>
+        <span class="flex-1">الإعدادات</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-gradient-electric flex items-center justify-center font-bold text-black">
+          أ
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">أحمد محمود</p>
+          <p class="text-xs text-gray-400">مستخدم نشط</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="dashboard.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">Volt x AI</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+        <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Eco Mode">
+          <i class="fa-solid fa-leaf text-xl text-gray-300"></i>
+        </button>
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-5 lg:space-y-6 max-w-7xl mx-auto w-full">
+      
+      <!-- Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-3">
+            <i class="fa-solid fa-wifi text-[#38bdf8] text-3xl"></i>
+            التحكم في الأجهزة
+          </h1>
+          <p class="text-gray-400 mt-2">إدارة أجهزتك الذكية ومراقبة استهلاكها</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <div class="glass px-6 py-4 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-electric flex items-center justify-center shadow-glow-yellow">
+              <i class="fa-solid fa-power-off text-black text-xl"></i>
+            </div>
+            <div>
+              <p class="text-sm text-gray-400">استهلاك حالي</p>
+              <p class="text-2xl font-black text-[#38bdf8] text-neon">1.43 kWh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
+        <div class="flex bg-[oklch(0.2_0.02_250)/0.4] p-1 rounded-xl glass">
+          <button id="viewGridBtn" onclick="setView('grid')" class="px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition bg-card shadow-sm">
+            <i class="fa-solid fa-table-cells-large"></i> شبكة
+          </button>
+          <button id="viewMapBtn" onclick="setView('map')" class="px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition text-gray-400">
+            <i class="fa-solid fa-map"></i> خريطة المكان
+          </button>
+        </div>
+        
+        <button onclick="startScan()" class="bg-[#38bdf8]/10 text-[#38bdf8] border border-[#38bdf8]/30 hover:bg-[#38bdf8] hover:text-black transition px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-glow">
+          <i class="fa-solid fa-plus"></i> إضافة جهاز جديد
+        </button>
+      </div>
+
+      <!-- Smart Schedules Alert -->
+      <div class="glass p-4 rounded-2xl border-l-4 border-amber-400 flex items-center gap-4 animate-float" style="animation-duration: 8s;">
+        <div class="w-10 h-10 rounded-full bg-amber-400/20 flex items-center justify-center text-amber-400 shrink-0">
+          <i class="fa-regular fa-clock"></i>
+        </div>
+        <div class="flex-1">
+          <h4 class="font-bold text-sm mb-1">الجدولة الذكية نشطة</h4>
+          <p class="text-xs text-gray-400">سيتم إطفاء جميع التكييفات تلقائياً الساعة 6:00 مساءً لتوفير الطاقة.</p>
+        </div>
+        <button class="text-xs font-bold text-amber-400 hover:underline">تعديل الجدولة</button>
+      </div>
+
+      <!-- Grid View -->
+      <div id="gridView" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 transition-opacity duration-300 opacity-100">
+        
+        <!-- Device 1 (ON) -->
+        <div class="device-card relative p-6 rounded-3xl transition-all duration-300 overflow-hidden cursor-pointer glass electric-border" onclick="toggleDevice(this)">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent pointer-events-none device-bg"></div>
+          
+          <div class="relative flex justify-between items-start mb-6">
+            <div class="device-icon-box p-3 rounded-2xl bg-[#38bdf8] text-black shadow-glow">
+              <i class="fa-solid fa-snowflake text-2xl"></i>
+            </div>
+            <div class="device-toggle w-12 h-6 rounded-full transition-colors flex items-center px-1 bg-[#38bdf8]">
+              <div class="device-knob w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-300 -translate-x-[24px]"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <h3 class="font-bold text-lg mb-1">تكييف الصالة</h3>
+            <p class="text-sm text-gray-400 mb-4">الصالة</p>
+            
+            <div class="flex items-center justify-between pt-4 border-t border-border">
+              <span class="text-xs text-gray-400">الاستهلاك</span>
+              <span class="device-power text-sm font-bold text-amber-400 text-neon-yellow">1.2 kWh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Device 2 (ON) -->
+        <div class="device-card relative p-6 rounded-3xl transition-all duration-300 overflow-hidden cursor-pointer glass electric-border" onclick="toggleDevice(this)">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent pointer-events-none device-bg"></div>
+          
+          <div class="relative flex justify-between items-start mb-6">
+            <div class="device-icon-box p-3 rounded-2xl bg-[#38bdf8] text-black shadow-glow">
+              <i class="fa-solid fa-tv text-2xl"></i>
+            </div>
+            <div class="device-toggle w-12 h-6 rounded-full transition-colors flex items-center px-1 bg-[#38bdf8]">
+              <div class="device-knob w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-300 -translate-x-[24px]"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <h3 class="font-bold text-lg mb-1">تلفزيون</h3>
+            <p class="text-sm text-gray-400 mb-4">غرفة المعيشة</p>
+            
+            <div class="flex items-center justify-between pt-4 border-t border-border">
+              <span class="text-xs text-gray-400">الاستهلاك</span>
+              <span class="device-power text-sm font-bold text-amber-400 text-neon-yellow">0.15 kWh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Device 3 (OFF) -->
+        <div class="device-card relative p-6 rounded-3xl transition-all duration-300 overflow-hidden cursor-pointer bg-[oklch(0.2_0.02_250)/0.3] border border-border" onclick="toggleDevice(this)">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent pointer-events-none device-bg opacity-0"></div>
+          
+          <div class="relative flex justify-between items-start mb-6">
+            <div class="device-icon-box p-3 rounded-2xl bg-card text-gray-400">
+              <i class="fa-solid fa-sink text-2xl"></i> <!-- using sink for washing machine approx -->
+            </div>
+            <div class="device-toggle w-12 h-6 rounded-full transition-colors flex items-center px-1 bg-gray-500/30">
+              <div class="device-knob w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-300 translate-x-0"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <h3 class="font-bold text-lg mb-1">غسالة</h3>
+            <p class="text-sm text-gray-400 mb-4">المطبخ</p>
+            
+            <div class="flex items-center justify-between pt-4 border-t border-border">
+              <span class="text-xs text-gray-400">الاستهلاك</span>
+              <span class="device-power text-sm font-bold text-gray-400">0.5 kWh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Device 4 (ON) -->
+        <div class="device-card relative p-6 rounded-3xl transition-all duration-300 overflow-hidden cursor-pointer glass electric-border" onclick="toggleDevice(this)">
+          <div class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent pointer-events-none device-bg"></div>
+          
+          <div class="relative flex justify-between items-start mb-6">
+            <div class="device-icon-box p-3 rounded-2xl bg-[#38bdf8] text-black shadow-glow">
+              <i class="fa-solid fa-lightbulb text-2xl"></i>
+            </div>
+            <div class="device-toggle w-12 h-6 rounded-full transition-colors flex items-center px-1 bg-[#38bdf8]">
+              <div class="device-knob w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-300 -translate-x-[24px]"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <h3 class="font-bold text-lg mb-1">إضاءة رئيسية</h3>
+            <p class="text-sm text-gray-400 mb-4">غرفة النوم</p>
+            
+            <div class="flex items-center justify-between pt-4 border-t border-border">
+              <span class="text-xs text-gray-400">الاستهلاك</span>
+              <span class="device-power text-sm font-bold text-amber-400 text-neon-yellow">0.08 kWh</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Map View (Hidden by default) -->
+      <div id="mapView" class="hidden opacity-100 transition-opacity duration-300 glass rounded-3xl p-6 h-[500px] relative overflow-hidden flex items-center justify-center">
+</div>
+
+      <!-- Add Device Modal -->
+      <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-background/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div id="modalContent" class="relative w-full max-w-sm glass rounded-3xl p-8 text-center shadow-elegant border border-primary/20 transform scale-95 opacity-0 transition-all duration-300">
+          <h2 class="text-2xl font-display font-black mb-6">إضافة جهاز جديد</h2>
+          
+          <div class="relative w-32 h-32 mx-auto mb-6 flex items-center justify-center">
+            
+            <!-- Scanning state -->
+            <div id="scanState" class="absolute inset-0 flex items-center justify-center">
+              <div class="absolute inset-0 border-2 border-[#38bdf8] rounded-full animate-ping opacity-50" style="animation-duration: 1.5s;"></div>
+              <div class="absolute inset-0 border-2 border-[#38bdf8] rounded-full animate-ping opacity-50" style="animation-duration: 1.5s; animation-delay: 0.75s;"></div>
+              <i class="fa-brands fa-bluetooth w-10 h-10 text-[#38bdf8] text-4xl animate-pulse"></i>
+            </div>
+
+            <!-- Found state -->
+            <div id="foundState" class="hidden w-20 h-20 bg-[#38bdf8]/20 rounded-full flex items-center justify-center shadow-glow transform scale-0 transition-transform duration-500">
+              <i class="fa-solid fa-snowflake w-10 h-10 text-[#38bdf8] text-4xl"></i>
+            </div>
+
+            <!-- Done state -->
+            <div id="doneState" class="hidden w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center shadow-glow-green transform scale-0 transition-transform duration-500">
+              <i class="fa-solid fa-circle-check w-10 h-10 text-green-500 text-4xl"></i>
+            </div>
+          </div>
+
+          <div class="h-16">
+            <p id="scanText" class="text-gray-400">جاري البحث عن أجهزة قريبة...</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+    <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // --- View Toggle ---
+    const gridView = document.getElementById('gridView');
+    const mapView = document.getElementById('mapView');
+    const viewGridBtn = document.getElementById('viewGridBtn');
+    const viewMapBtn = document.getElementById('viewMapBtn');
+
+    function setView(view) {
+      if(view === 'grid') {
+        gridView.classList.remove('hidden');
+        mapView.classList.add('hidden');
+        viewGridBtn.classList.replace('text-gray-400', 'bg-card');
+        viewGridBtn.classList.add('shadow-sm');
+        viewMapBtn.classList.replace('bg-card', 'text-gray-400');
+        viewMapBtn.classList.remove('shadow-sm');
+      } else {
+        gridView.classList.add('hidden');
+        mapView.classList.remove('hidden');
+        viewMapBtn.classList.replace('text-gray-400', 'bg-card');
+        viewMapBtn.classList.add('shadow-sm');
+        viewGridBtn.classList.replace('bg-card', 'text-gray-400');
+        viewGridBtn.classList.remove('shadow-sm');
+      }
+    }
+
+    // --- DB Logic ---
+
+    function renderRoomDevices(roomDevices) {
+      if(!roomDevices || roomDevices.length === 0) return '';
+      return roomDevices.map(d => {
+        const bg = d.isOn ? 'bg-[#38bdf8] text-black shadow-glow scale-110' : 'bg-[oklch(0.2_0.02_250)] text-gray-500 scale-100';
+        const ring = d.isOn ? 'ring-2 ring-[#38bdf8]/50 ring-offset-2 ring-offset-[oklch(0.1_0.01_250)]' : '';
+        return `
+          <button onclick="event.stopPropagation(); toggleDeviceDB('${d.id}')" 
+                  class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all duration-300 ${bg} ${ring} hover:scale-110 z-10 relative group"
+                  title="${d.name}">
+            <i class="fa-solid ${d.icon} text-base sm:text-lg"></i>
+            <span class="absolute -top-8 bg-black text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">${d.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDevices() {
+      const devices = window.db.getDevices();
+      gridView.innerHTML = '';
+      mapView.innerHTML = '';
+      
+      if(devices.length === 0) {
+        gridView.innerHTML = '<p class="col-span-full text-center text-gray-400 py-10">لا توجد أجهزة مضافة.</p>';
+        mapView.innerHTML = '<div class="w-full h-full flex items-center justify-center"><p class="text-gray-400">لا توجد أجهزة مضافة للخريطة.</p></div>';
+        return;
+      }
+
+      // Grid View Rendering
+      devices.forEach(d => {
+        const bgOpacity = d.isOn ? 'opacity-100' : 'opacity-0';
+        const powerClass = d.isOn ? 'text-amber-400 text-neon-yellow' : 'text-gray-400';
+        const knobClass = d.isOn ? '-translate-x-[24px]' : 'translate-x-0';
+        const iconBg = d.isOn ? 'bg-[#38bdf8] text-black shadow-glow' : 'bg-[oklch(0.2_0.02_250)] text-gray-400';
+        const toggleBg = d.isOn ? 'bg-[#38bdf8]' : 'bg-[oklch(0.2_0.02_250)]';
+        const borderClass = d.isOn ? 'electric-border' : 'border border-border/50';
+
+        gridView.innerHTML += `
+          <div class="device-card relative p-6 rounded-3xl transition-all duration-300 overflow-hidden cursor-pointer glass ${borderClass}" onclick="toggleDeviceDB('${d.id}')">
+            <div class="absolute inset-0 bg-gradient-to-br from-[#38bdf8]/10 to-transparent pointer-events-none device-bg transition-opacity ${bgOpacity}"></div>
+            
+            <div class="relative flex justify-between items-start mb-6">
+              <div class="device-icon-box p-3 rounded-2xl transition-colors ${iconBg}">
+                <i class="fa-solid ${d.icon} text-2xl"></i>
+              </div>
+              <div class="device-toggle w-12 h-6 rounded-full transition-colors flex items-center px-1 ${toggleBg}">
+                <div class="device-knob w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-300 ${knobClass}"></div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-bold text-lg mb-1">${d.name}</h3>
+                  <p class="text-sm text-gray-400 mb-4">${d.room}</p>
+                </div>
+                <button onclick="event.stopPropagation(); deleteDeviceDB('${d.id}')" class="text-xs text-destructive hover:underline p-1"><i class="fa-solid fa-trash"></i></button>
+              </div>
+              
+              <div class="flex items-center justify-between pt-4 border-t border-border">
+                <span class="text-xs text-gray-400">الاستهلاك</span>
+                <span class="device-power text-sm font-bold transition-colors ${powerClass}">${d.isOn ? d.power : '0.0'} kWh</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      // Map View Rendering
+      const rooms = { 'الصالة': [], 'غرفة المعيشة': [], 'غرفة النوم': [], 'المطبخ': [], 'الحمام': [], 'أخرى': [] };
+      devices.forEach(d => {
+         let r = d.room;
+         if(r === 'الصالة' || r === 'غرفة المعيشة') rooms['الصالة'].push(d);
+         else if(r === 'غرفة النوم') rooms['غرفة النوم'].push(d);
+         else if(r === 'المطبخ') rooms['المطبخ'].push(d);
+         else if(r === 'الحمام') rooms['الحمام'].push(d);
+         else rooms['أخرى'].push(d);
+      });
+
+      mapView.innerHTML = `
+        <div class="w-full h-full p-4 relative flex items-center justify-center bg-[oklch(0.1_0.01_250)]/50 rounded-2xl border-4 border-border/30">
+          <div class="absolute top-4 left-4 text-xs font-bold text-gray-500 opacity-50 tracking-widest uppercase">FLOOR PLAN</div>
+          
+          <div class="w-full h-full max-w-2xl max-h-[400px] grid grid-cols-5 grid-rows-2 gap-2 p-2 bg-border/20 rounded-xl relative">
+            
+            <!-- Living Room (Large) -->
+            <div class="col-span-3 row-span-2 border-2 border-border/40 rounded-lg p-4 relative bg-[oklch(0.12_0.01_250)]/80 hover:bg-[oklch(0.15_0.01_250)] transition flex flex-wrap gap-3 items-center justify-center overflow-auto shadow-inner">
+              <span class="absolute top-2 right-3 text-sm font-bold text-gray-400">الصالة</span>
+              ${renderRoomDevices([...rooms['الصالة'], ...rooms['غرفة المعيشة']])}
+            </div>
+            
+            <!-- Bedroom -->
+            <div class="col-span-2 row-span-1 border-2 border-border/40 rounded-lg p-4 relative bg-[oklch(0.12_0.01_250)]/80 hover:bg-[oklch(0.15_0.01_250)] transition flex flex-wrap gap-3 items-center justify-center overflow-auto shadow-inner">
+              <span class="absolute top-2 right-3 text-sm font-bold text-gray-400">غرفة النوم</span>
+              ${renderRoomDevices(rooms['غرفة النوم'])}
+            </div>
+            
+            <!-- Kitchen & Bath -->
+            <div class="col-span-1 row-span-1 border-2 border-border/40 rounded-lg p-2 relative bg-[oklch(0.12_0.01_250)]/80 hover:bg-[oklch(0.15_0.01_250)] transition flex flex-wrap gap-2 items-center justify-center overflow-auto shadow-inner">
+              <span class="absolute top-1 right-2 text-xs font-bold text-gray-400">الحمام</span>
+              ${renderRoomDevices(rooms['الحمام'])}
+            </div>
+            <div class="col-span-1 row-span-1 border-2 border-border/40 rounded-lg p-2 relative bg-[oklch(0.12_0.01_250)]/80 hover:bg-[oklch(0.15_0.01_250)] transition flex flex-wrap gap-2 items-center justify-center overflow-auto shadow-inner">
+              <span class="absolute top-1 right-2 text-xs font-bold text-gray-400">المطبخ</span>
+              ${renderRoomDevices(rooms['المطبخ'])}
+            </div>
+            
+          </div>
+          
+          <!-- Other / Unassigned -->
+          ${rooms['أخرى'].length > 0 ? `
+          <div class="absolute bottom-4 left-4 flex gap-2">
+            ${renderRoomDevices(rooms['أخرى'])}
+          </div>
+          ` : ''}
+        </div>
+      `;
+      
+      updateHeader();
+    }
+    function toggleDeviceDB(id) {
+      window.db.toggleDevice(id);
+      renderDevices();
+    }
+
+    function deleteDeviceDB(id) {
+      if(confirm('هل أنت متأكد من حذف هذا الجهاز؟')) {
+        window.db.deleteDevice(id);
+        renderDevices();
+      }
+    }
+
+    function updateHeader() {
+      const devices = window.db.getDevices();
+      let totalPower = 0;
+      devices.forEach(d => { if(d.isOn) totalPower += d.power; });
+      const powerEl = document.querySelector('p.text-neon');
+      if(powerEl) powerEl.innerText = totalPower.toFixed(2) + ' kWh';
+    }
+
+    // Modal Logic
+    const addModal = document.getElementById('addModal');
+    const modalContent = document.getElementById('modalContent');
+    const scanState = document.getElementById('scanState');
+    const foundState = document.getElementById('foundState');
+    const doneState = document.getElementById('doneState');
+    const scanText = document.getElementById('scanText');
+
+    function startScan() {
+      scanState.classList.remove('hidden');
+      foundState.classList.add('hidden');
+      doneState.classList.add('hidden');
+      scanText.innerText = "جاري البحث عن أجهزة قريبة...";
+      scanText.className = "text-gray-400";
+
+      addModal.classList.remove('hidden');
+      setTimeout(() => modalContent.classList.remove('opacity-0', 'scale-95'), 50);
+
+      setTimeout(() => {
+        scanState.classList.add('hidden');
+        foundState.classList.remove('hidden');
+        foundState.classList.replace('scale-0', 'scale-100');
+        scanText.innerText = "تم العثور على جهاز جديد";
+        scanText.className = "font-bold text-lg text-[#38bdf8]";
+      }, 2000);
+
+      setTimeout(() => {
+        foundState.classList.add('hidden');
+        doneState.classList.remove('hidden');
+        doneState.classList.replace('scale-0', 'scale-100');
+        scanText.innerText = "تمت الإضافة بنجاح!";
+        scanText.className = "font-bold text-lg text-green-500";
+        
+        window.db.addDevice({
+          name: 'جهاز ذكي جديد ' + Math.floor(Math.random()*100),
+          room: 'مساحة جديدة',
+          power: 0.5,
+          isOn: false,
+          icon: 'fa-plug'
+        });
+        
+        renderDevices();
+
+        setTimeout(() => closeModal(), 1500);
+      }, 4000);
+    }
+
+    function closeModal() {
+      modalContent.classList.add('opacity-0', 'scale-95');
+      setTimeout(() => addModal.classList.add('hidden'), 300);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDevices();
+    });
+  </script>
+</body>
+</html>

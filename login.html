@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex items-center justify-center p-6 relative">
+
+  <!-- Back Button -->
+  <button id="backBtn" class="absolute top-6 right-6 flex items-center gap-2 text-sm text-gray-400 hover:text-white transition z-10">
+    <i class="fa-solid fa-arrow-right"></i>
+    <span id="backText">العودة للرئيسية</span>
+  </button>
+
+  <!-- Step 1: Account Type Selection -->
+  <div id="accountTypeStep" class="w-full max-w-lg glass rounded-3xl p-8 shadow-elegant text-center transition-all duration-300">
+    <div class="inline-flex w-16 h-16 rounded-2xl bg-gradient-electric items-center justify-center shadow-glow mb-6 animate-pulse-glow">
+      <i class="fa-solid fa-bolt text-3xl text-black"></i>
+    </div>
+    <h1 class="text-3xl font-display font-black mb-2 text-primary" style="text-shadow: 0 0 10px rgba(56,189,248,0.5)">من أنت؟</h1>
+    <p class="text-gray-400 mb-8">اختر نوع حسابك لتخصيص تجربتك في إدارة استهلاكك</p>
+    
+    <div class="grid grid-cols-2 gap-4">
+      <button onclick="selectAccountType('personal')" class="glass p-6 rounded-2xl flex flex-col items-center gap-4 hover:border-[oklch(0.8_0.15_220)] transition-all group">
+        <div class="w-16 h-16 rounded-full bg-[oklch(0.8_0.15_220/0.1)] flex items-center justify-center text-[#38bdf8] group-hover:bg-[#38bdf8] group-hover:text-black group-hover:shadow-glow transition-all">
+          <i class="fa-solid fa-house text-2xl"></i>
+        </div>
+        <div>
+          <span class="font-bold block text-lg mb-1">منزل / فرد</span>
+          <span class="text-xs text-gray-400">تتبع استهلاك منزلك</span>
+        </div>
+      </button>
+
+      <button onclick="selectAccountType('business')" class="glass p-6 rounded-2xl flex flex-col items-center gap-4 hover:border-[oklch(0.85_0.18_90)] transition-all group">
+        <div class="w-16 h-16 rounded-full bg-[oklch(0.85_0.18_90/0.1)] flex items-center justify-center text-amber-400 group-hover:bg-amber-400 group-hover:text-black group-hover:shadow-glow-yellow transition-all">
+          <i class="fa-solid fa-building text-2xl"></i>
+        </div>
+        <div>
+          <span class="font-bold block text-lg mb-1 text-amber-400">مكان عمل</span>
+          <span class="text-xs text-gray-400">تحكم بأجهزة المؤسسة</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 2: Login / Signup Form -->
+  <div id="authFormStep" class="w-full max-w-md glass rounded-3xl p-8 shadow-elegant hidden transition-all duration-300">
+    <div class="text-center mb-6">
+      <div class="inline-flex w-16 h-16 rounded-2xl bg-gradient-electric items-center justify-center shadow-glow mb-4">
+        <i class="fa-solid fa-bolt text-3xl text-black"></i>
+      </div>
+      <h1 id="formTitle" class="text-3xl font-display font-black">تسجيل الدخول</h1>
+      <p id="formSubtitle" class="text-gray-400 mt-2">حساب شخصي • أهلاً بك مجدداً في Volt x AI</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="grid grid-cols-2 gap-2 p-1 bg-[oklch(0.2_0.02_250/0.5)] rounded-xl mb-6">
+      <button id="tabLogin" onclick="setMode('login')" class="flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition bg-gradient-electric text-black shadow-glow">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        دخول
+      </button>
+      <button id="tabSignup" onclick="setMode('signup')" class="flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition text-gray-400 hover:text-white">
+        <i class="fa-solid fa-user-plus"></i>
+        حساب جديد
+      </button>
+    </div>
+
+    <form id="authForm" onsubmit="handleSubmit(event)" class="space-y-4">
+      
+      <!-- Signup only fields -->
+      <div id="signupFields" class="space-y-4 hidden">
+        <div>
+          <label id="nameLabel" class="text-sm font-bold mb-2 block">الاسم الكامل</label>
+          <div class="relative">
+            <i id="nameIcon" class="fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+            <input type="text" id="fullName" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)]" placeholder="الاسم الكامل">
+          </div>
+        </div>
+      </div>
+
+      <!-- Common fields -->
+      <div>
+        <label class="text-sm font-bold mb-2 block">اسم المستخدم</label>
+        <div class="relative">
+          <i class="fa-solid fa-at absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+          <input type="text" id="username" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)]" placeholder="username" required>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-sm font-bold mb-2 block">كلمة المرور</label>
+        <div class="relative">
+          <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+          <input type="password" id="password" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)]" placeholder="••••••••" required>
+        </div>
+      </div>
+
+      <!-- Signup only extra fields -->
+      <div id="signupExtraFields" class="space-y-4 hidden">
+        <div>
+          <label class="text-sm font-bold mb-2 block">تأكيد كلمة المرور</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+            <input type="password" id="confirmPassword" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)]" placeholder="••••••••">
+          </div>
+        </div>
+        
+        <div>
+          <label id="nationalIdLabel" class="text-sm font-bold mb-2 block">الرقم القومي</label>
+          <div class="relative">
+            <i class="fa-solid fa-id-card absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+            <input type="text" id="nationalId" maxlength="14" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)] tracking-widest" placeholder="••••••••••••••">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm font-bold mb-2 block">اسم صاحب العداد</label>
+          <div class="relative">
+            <i class="fa-solid fa-gauge absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+            <input type="text" id="meterHolder" class="w-full bg-input border border-border rounded-xl pr-11 pl-4 py-3 focus:outline-none focus:border-[#38bdf8] transition bg-[oklch(1_0_0/0.05)]" placeholder="كما هو مدون في الفاتورة">
+          </div>
+        </div>
+      </div>
+
+      <p id="errorMsg" class="text-destructive text-sm hidden"></p>
+
+      <button type="submit" id="submitBtn" class="w-full py-3 rounded-xl bg-gradient-electric text-black font-display font-black shadow-glow hover:scale-[1.02] transition">
+        دخول
+      </button>
+    </form>
+
+    <p class="text-center text-sm text-gray-400 mt-6">
+      <span id="switchText">ليس لديك حساب؟</span>
+      <button onclick="setMode(currentMode === 'login' ? 'signup' : 'login')" id="switchBtn" class="text-[#38bdf8] font-bold hover:underline mr-1">
+        إنشاء حساب
+      </button>
+    </p>
+  </div>
+
+  <script>
+    let accountType = null; // 'personal' | 'business'
+    let currentMode = 'login'; // 'login' | 'signup'
+
+    const step1 = document.getElementById('accountTypeStep');
+    const step2 = document.getElementById('authFormStep');
+    const backBtn = document.getElementById('backBtn');
+    const backText = document.getElementById('backText');
+    
+    // UI Elements
+    const formTitle = document.getElementById('formTitle');
+    const formSubtitle = document.getElementById('formSubtitle');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabSignup = document.getElementById('tabSignup');
+    const signupFields = document.getElementById('signupFields');
+    const signupExtraFields = document.getElementById('signupExtraFields');
+    const submitBtn = document.getElementById('submitBtn');
+    const switchText = document.getElementById('switchText');
+    const switchBtn = document.getElementById('switchBtn');
+    
+    // Dynamic Labels
+    const nameLabel = document.getElementById('nameLabel');
+    const nameIcon = document.getElementById('nameIcon');
+    const fullNameInput = document.getElementById('fullName');
+    const nationalIdLabel = document.getElementById('nationalIdLabel');
+
+    backBtn.addEventListener('click', () => {
+      if (accountType) {
+        accountType = null;
+        step2.classList.add('hidden');
+        step1.classList.remove('hidden');
+        backText.innerText = 'العودة للرئيسية';
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+
+    function selectAccountType(type) {
+      accountType = type;
+      step1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      backText.innerText = 'تغيير نوع الحساب';
+      updateUI();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      
+      if (mode === 'login') {
+        tabLogin.className = "flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition bg-gradient-electric text-black shadow-glow";
+        tabSignup.className = "flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition text-gray-400 hover:text-white";
+        signupFields.classList.add('hidden');
+        signupExtraFields.classList.add('hidden');
+        
+        document.getElementById('fullName').removeAttribute('required');
+        document.getElementById('confirmPassword').removeAttribute('required');
+        document.getElementById('nationalId').removeAttribute('required');
+        document.getElementById('meterHolder').removeAttribute('required');
+        
+      } else {
+        tabSignup.className = "flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition bg-gradient-electric text-black shadow-glow";
+        tabLogin.className = "flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition text-gray-400 hover:text-white";
+        signupFields.classList.remove('hidden');
+        signupExtraFields.classList.remove('hidden');
+        
+        document.getElementById('fullName').setAttribute('required', 'true');
+        document.getElementById('confirmPassword').setAttribute('required', 'true');
+        document.getElementById('nationalId').setAttribute('required', 'true');
+        document.getElementById('meterHolder').setAttribute('required', 'true');
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      const typeText = accountType === 'business' ? 'حساب مؤسسة' : 'حساب شخصي';
+      
+      if (currentMode === 'login') {
+        formTitle.innerText = 'تسجيل الدخول';
+        formSubtitle.innerText = `${typeText} • أهلاً بك مجدداً في Volt x AI`;
+        submitBtn.innerText = 'دخول';
+        switchText.innerText = 'ليس لديك حساب؟';
+        switchBtn.innerText = 'إنشاء حساب';
+      } else {
+        formTitle.innerText = 'إنشاء حساب';
+        formSubtitle.innerText = `${typeText} • ابدأ رحلة التوفير الذكي`;
+        submitBtn.innerText = 'إنشاء حساب جديد';
+        switchText.innerText = 'لديك حساب بالفعل؟';
+        switchBtn.innerText = 'تسجيل الدخول';
+        
+        if (accountType === 'business') {
+          nameLabel.innerText = 'اسم المؤسسة';
+          fullNameInput.placeholder = 'اسم الشركة أو المكان';
+          nameIcon.className = 'fa-solid fa-building absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400';
+          nationalIdLabel.innerText = 'رقم التسجيل الضريبي';
+        } else {
+          nameLabel.innerText = 'الاسم الكامل';
+          fullNameInput.placeholder = 'الاسم الكامل';
+          nameIcon.className = 'fa-solid fa-user absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400';
+          nationalIdLabel.innerText = 'الرقم القومي';
+        }
+      }
+      document.getElementById('errorMsg').classList.add('hidden');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      // Save username for persistence across pages
+      if(username.trim()) {
+        localStorage.setItem('volt_username', username.trim());
+      }
+      
+      // Basic mock routing
+      if ((username === 'beshoy' && password === '672007') || username === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>

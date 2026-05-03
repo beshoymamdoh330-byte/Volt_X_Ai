@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الحالات الطبية — Volt x AI</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "var(--primary)",
+            "primary-foreground": "var(--primary-foreground)",
+            card: "var(--card)",
+            muted: "var(--muted)",
+            "muted-foreground": "var(--muted-foreground)",
+            border: "var(--border)",
+            input: "var(--input)",
+            destructive: "oklch(0.7 0.22 25)",
+            warning: "oklch(0.85 0.18 90)",
+            electric: "var(--primary)",
+            accent: "var(--accent)"
+          },
+          fontFamily: {
+            display: "var(--font-display)",
+            body: "var(--font-body)",
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Chart.js for analytics & forecast pages -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient-hero text-white min-h-screen flex">
+
+
+  <!-- Admin Sidebar -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-50 w-72 bg-[oklch(0.12_0.01_250)] border-l border-border transform transition-transform translate-x-full lg:translate-x-0">
+    <div class="p-5 border-b border-border flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-electric flex items-center justify-center shadow-glow animate-pulse-glow">
+          <i class="fa-solid fa-bolt text-black text-xl"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-black text-lg leading-none">Volt x AI <span class="text-xs text-destructive">إدارة</span></h1>
+          <p class="text-xs text-gray-400 mt-1">الشبكة القومية</p>
+        </div>
+      </a>
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 -m-2 text-gray-400">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+    </div>
+
+    <nav class="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-220px)]">
+      <a href="admin.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-gauge-high w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">الرئيسية (لوحة التحكم)</span>
+      </a>
+      <a href="admin_analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-chart-line w-5 h-5 text-center text-amber-400"></i>
+        <span class="flex-1">التحليلات والمؤشرات</span>
+      </a>
+      <a href="admin_forecast.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-bolt w-5 h-5 text-center text-green-400"></i>
+        <span class="flex-1">التنبؤ بالأحمال</span>
+      </a>
+      <a href="admin_billing.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-money-bill-wave w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">التحصيل والماليات</span>
+      </a>
+      <a href="admin_fraud.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-triangle-exclamation w-5 h-5 text-center text-destructive"></i>
+        <span class="flex-1">بلاغات التلاعب (Fraud)</span>
+      </a>
+      <a href="admin_medical.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all bg-[oklch(0.2_0.02_250)] text-white shadow-elegant font-bold border border-border">
+        <i class="fa-solid fa-file-medical w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">الحالات الطبية</span>
+      </a>
+      <a href="admin_messages.html" class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-gray-300 hover:bg-[oklch(0.2_0.02_250)] hover:text-white">
+        <i class="fa-solid fa-envelope w-5 h-5 text-center text-[#38bdf8]"></i>
+        <span class="flex-1">التواصل الجماعي</span>
+      </a>
+    </nav>
+
+    <div class="absolute bottom-0 inset-x-0 p-4 border-t border-border bg-[oklch(0.12_0.01_250)]">
+      <div class="flex items-center gap-3 mb-3 px-2">
+        <div class="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center font-bold text-destructive">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-bold text-sm truncate">مدير النظام</p>
+          <p class="text-xs text-destructive">صلاحيات كاملة</p>
+        </div>
+      </div>
+      <button onclick="window.location.href='login.html'" class="w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm hover:bg-destructive/10 hover:text-destructive transition text-gray-300">
+        <i class="fa-solid fa-arrow-right-from-bracket w-4 h-4 text-center"></i>
+        تسجيل الخروج
+      </button>
+    </div>
+  </aside>
+
+
+  <!-- Overlay -->
+  <div id="sidebarOverlay" class="lg:hidden fixed inset-0 bg-black/60 z-40 backdrop-blur-sm hidden" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col h-screen overflow-y-auto">
+    
+    <!-- Topbar -->
+    <header class="sticky top-0 z-30 glass border-b border-border px-4 py-3 flex items-center justify-between gap-2">
+      <a href="admin.html" class="flex items-center gap-2 lg:hidden">
+        <div class="w-9 h-9 rounded-lg bg-gradient-electric flex items-center justify-center shadow-glow">
+          <i class="fa-solid fa-bolt text-black"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-display font-black text-base">إدارة Volt</p>
+        </div>
+      </a>
+
+      <div class="hidden lg:block flex-1"></div>
+
+      <div class="flex items-center gap-1">
+                <button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition theme-toggle-btn" title="Theme">
+          <i class="fa-solid fa-moon text-xl text-gray-300"></i>
+        </button>
+<button class="p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition" title="Language">
+          <span class="font-bold text-sm text-gray-300">EN</span>
+        </button>
+        <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl hover:bg-[oklch(0.2_0.02_250)] transition">
+          <i class="fa-solid fa-bars text-xl text-gray-300"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="p-4 lg:p-8 pb-28 lg:pb-8 space-y-6 max-w-7xl mx-auto w-full">
+
+      <div class="space-y-6 max-w-5xl mx-auto w-full">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-display font-black flex items-center gap-3">
+            <i class="fa-solid fa-file-medical text-[#38bdf8]"></i> سجل الاستثناءات الطبية
+          </h1>
+          <p class="text-gray-400 mt-1">مراجعة واعتماد طلبات المرضى لأجهزة دعم الحياة لتجنب قطع التيار</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="glass rounded-2xl p-4">
+            <div class="text-2xl mb-1">⏳</div>
+            <p class="text-xs text-gray-400">الطلبات المعلقة</p>
+            <p class="text-2xl font-display font-black text-amber-400 mt-1">12</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-2xl mb-1">✅</div>
+            <p class="text-xs text-gray-400">تم الموافقة</p>
+            <p class="text-2xl font-display font-black text-green-400 mt-1">843</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-2xl mb-1">❌</div>
+            <p class="text-xs text-gray-400">مرفوض</p>
+            <p class="text-2xl font-display font-black text-destructive mt-1">21</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <div class="text-2xl mb-1">🏥</div>
+            <p class="text-xs text-gray-400">تأمين الحالات</p>
+            <p class="text-2xl font-display font-black text-[#38bdf8] mt-1">100%</p>
+          </div>
+        </div>
+
+        <div class="glass rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between mb-6 gap-4">
+            <h2 class="font-display font-bold text-xl">سجل الحالات</h2>
+            <div class="flex gap-2">
+              <button class="px-4 py-2 rounded-xl text-sm font-bold transition bg-[#38bdf8] text-black filter-btn" data-status="all">الكل</button>
+              <button class="px-4 py-2 rounded-xl text-sm font-bold transition glass hover:bg-card filter-btn" data-status="pending">قيد المراجعة</button>
+              <button class="px-4 py-2 rounded-xl text-sm font-bold transition glass hover:bg-card filter-btn" data-status="approved">موافق عليه</button>
+              <button class="px-4 py-2 rounded-xl text-sm font-bold transition glass hover:bg-card filter-btn" data-status="rejected">مرفوض</button>
+            </div>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="text-xs text-gray-400 uppercase bg-black/20">
+                <tr>
+                  <th class="px-4 py-3 rounded-r-xl">المريض</th>
+                  <th class="px-4 py-3">الجهاز</th>
+                  <th class="px-4 py-3">المرفقات</th>
+                  <th class="px-4 py-3">تاريخ الطلب</th>
+                  <th class="px-4 py-3">الحالة</th>
+                  <th class="px-4 py-3 rounded-l-xl text-center">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle('translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>
+
+<script>
+  const requests = [
+    { id: "MED-092", patient: "محمد السيد", device: "جهاز تنفس صناعي", location: "المعادي", date: "2023-11-20", status: "pending", attachment: "تقرير_طبي.pdf" },
+    { id: "MED-091", patient: "فاطمة أحمد", device: "مكثف أكسجين", location: "مدينة نصر", date: "2023-11-19", status: "approved", attachment: "روشتة.pdf" },
+    { id: "MED-088", patient: "محمود حسن", device: "جهاز غسيل كلوي", location: "الزمالك", date: "2023-11-18", status: "approved", attachment: "شهادة_مستشفى.pdf" },
+    { id: "MED-085", patient: "سعاد علي", device: "سرير طبي كهربائي", location: "الدقي", date: "2023-11-15", status: "rejected", attachment: "طلب_غير_مكتمل.pdf" }
+  ];
+
+  const tbody = document.getElementById('tableBody');
+  if(tbody) {
+    const renderTable = (filter = 'all') => {
+      tbody.innerHTML = '';
+      const filtered = filter === 'all' ? requests : requests.filter(r => r.status === filter);
+      filtered.forEach(r => {
+        const statusClass = r.status === 'pending' ? 'text-amber-400 bg-amber-400/10' : 
+                            r.status === 'approved' ? 'text-green-400 bg-green-400/10' : 
+                            'text-destructive bg-destructive/10';
+        const statusText = r.status === 'pending' ? 'قيد المراجعة' : 
+                           r.status === 'approved' ? 'موافق عليه' : 'مرفوض';
+        tbody.innerHTML += `
+          <tr class="border-b border-border/50 hover:bg-white/5 transition">
+            <td class="px-4 py-3 font-bold">${r.patient}<br><span class="text-xs text-gray-400 font-normal">${r.location}</span></td>
+            <td class="px-4 py-3 text-sm text-gray-300">${r.device}</td>
+            <td class="px-4 py-3">
+              <a href="#" class="text-[#38bdf8] hover:underline text-xs flex items-center gap-1 justify-end">
+                <i class="fa-solid fa-paperclip"></i> ${r.attachment}
+              </a>
+            </td>
+            <td class="px-4 py-3 text-sm text-gray-400">${r.date}</td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-1 rounded text-xs font-bold ${statusClass}">${statusText}</span>
+            </td>
+            <td class="px-4 py-3 text-center">
+              ${r.status === 'pending' ? `
+                <div class="flex items-center justify-center gap-2">
+                  <button class="w-8 h-8 rounded bg-green-400/10 text-green-400 hover:bg-green-400 hover:text-black transition" title="اعتماد">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  <button class="w-8 h-8 rounded bg-destructive/10 text-destructive hover:bg-destructive hover:text-black transition" title="رفض">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              ` : `
+                <button class="text-gray-400 hover:text-white transition text-xs underline">عرض التفاصيل</button>
+              `}
+            </td>
+          </tr>
+        `;
+      });
+    };
+    renderTable();
+    
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-[#38bdf8]', 'text-black');
+          b.classList.add('glass', 'text-white');
+        });
+        e.currentTarget.classList.add('bg-[#38bdf8]', 'text-black');
+        e.currentTarget.classList.remove('glass', 'text-white');
+        renderTable(e.currentTarget.dataset.status);
+      });
+    });
+  }
+</script>
